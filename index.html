@@ -83,11 +83,18 @@
     .hero h1 {
       margin: 0;
       max-width: 16em;
-      font-size: clamp(2.125rem, 5vw, 3.5rem);
+      font-size: clamp(1.875rem, 5vw, 3.5rem);
       font-weight: 600;
       line-height: 1.1;
       letter-spacing: -0.028em;
       text-wrap: balance;
+    }
+
+    .lede {
+      margin: 24px 0 0;
+      max-width: 34em;
+      color: var(--muted);
+      font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
     }
 
     .sun {
@@ -152,7 +159,9 @@
       text-transform: uppercase;
     }
 
-    .info p { margin: 0; color: var(--muted); }
+    .info p { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.65; }
+
+    .info .email { margin-top: 10px; }
 
     .info a {
       color: var(--text);
@@ -202,7 +211,8 @@
   <main>
     <section class="hero">
       <div class="wrap">
-        <h1>A proprietary trading firm providing liquidity on regulated U.S.&nbsp;event&#8209;contract exchanges.</h1>
+        <h1>A proprietary trading firm providing liquidity on regulated U.S. event-contract exchanges.</h1>
+        <p class="lede">We run automated, systematic strategies that quote both sides of event-contract markets, using only the firm’s own capital.</p>
       </div>
       <div class="sun" aria-hidden="true"></div>
     </section>
@@ -210,15 +220,16 @@
     <div class="wrap info">
       <section>
         <h2>What we do</h2>
-        <p>Systematic, data-driven two-sided quoting in event-contract markets.</p>
+        <p>We post bids and offers on both sides of event-contract markets, so other participants can trade when they choose to. Our quoting is systematic and data-driven, updating as new information arrives.</p>
       </section>
       <section>
         <h2>How we trade</h2>
-        <p>Own capital only. No outside money, no advice.</p>
+        <p>We trade only the firm’s own capital, for its own account. We don’t accept outside money or give investment advice, and we trade only on U.S. exchanges regulated by the CFTC.</p>
       </section>
       <section>
         <h2>Contact</h2>
-        <p><a href="mailto:contact@solascentcapital.com">contact@solascentcapital.com</a></p>
+        <p>For data, exchange, and other business inquiries.</p>
+        <p class="email"><a href="mailto:contact@solascentcapital.com">contact@solascentcapital.com</a></p>
       </section>
     </div>
   </main>

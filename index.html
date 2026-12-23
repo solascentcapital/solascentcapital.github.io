@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
-  <title>Solascent Capital — Proprietary trading</title>
-  <meta name="description" content="Solascent Capital is a proprietary trading firm providing liquidity on regulated U.S. event-contract exchanges, using only its own capital.">
+  <title>Solascent Capital | Proprietary trading</title>
+  <meta name="description" content="Solascent Capital is a proprietary trading firm. It makes markets in event contracts on CFTC-regulated U.S. exchanges, using only its own capital.">
   <link rel="canonical" href="https://solascentcapital.com/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#0b0f17">
@@ -69,9 +69,9 @@
       white-space: nowrap;
     }
 
-    .brand svg { width: 34px; height: 28px; flex: none; }
+    .brand svg { width: 36px; height: 20px; flex: none; }
 
-    /* Hero: sunrise over the horizon line */
+    /* Hero: sliced sun on the horizon line */
 
     .hero {
       position: relative;
@@ -90,13 +90,6 @@
       text-wrap: balance;
     }
 
-    .lede {
-      margin: 24px 0 0;
-      max-width: 34em;
-      color: var(--muted);
-      font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
-    }
-
     .sun {
       position: absolute;
       z-index: -1;
@@ -105,14 +98,9 @@
       width: clamp(360px, 54vw, 720px);
       aspect-ratio: 2 / 1;
       transform: translateX(-50%);
-      border: 1px solid rgba(var(--accent-rgb), 0.3);
-      border-bottom: 0;
-      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-      background: linear-gradient(to top,
-        rgba(var(--accent-rgb), 0.16) 0%,
-        rgba(var(--accent-rgb), 0.05) 55%,
-        rgba(var(--accent-rgb), 0) 100%);
     }
+
+    .sun svg { display: block; width: 100%; height: 100%; overflow: visible; }
 
     .sun::before {
       content: "";
@@ -141,45 +129,96 @@
       .sun { left: 78%; }
     }
 
-    /* Info row */
+    /* Sections */
 
-    .info {
+    .section { padding-block: clamp(48px, 7vw, 88px); }
+
+    .section + .section { border-top: 1px solid var(--line); }
+
+    .section-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 32px 48px;
-      padding-block: clamp(48px, 7vw, 80px);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: 20px 48px;
     }
 
-    .info h2 {
-      margin: 0 0 8px;
+    .index {
+      display: block;
+      margin-bottom: 6px;
       color: var(--accent);
       font-size: 0.8125rem;
       font-weight: 600;
       letter-spacing: 0.14em;
-      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
     }
 
-    .info p { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.65; }
+    .section h2 {
+      margin: 0;
+      font-size: 1.375rem;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
 
-    .info .email { margin-top: 10px; }
+    .lead {
+      margin: 0;
+      max-width: 30em;
+      font-size: clamp(1.1875rem, 2vw, 1.5rem);
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+    }
 
-    .info a {
+    .lead + p {
+      margin: 14px 0 0;
+      max-width: 34em;
+      color: var(--muted);
+    }
+
+    .facts { margin: 0; }
+
+    .facts div {
+      display: grid;
+      grid-template-columns: 8.5rem minmax(0, 1fr);
+      gap: 4px 24px;
+      padding-block: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .facts div:first-child { padding-top: 0; border-top: 0; }
+
+    .facts dt {
+      color: var(--faint);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      line-height: 1.9;
+    }
+
+    .facts dd { margin: 0; color: var(--muted); }
+
+    .contact-label { margin: 0 0 6px; color: var(--muted); }
+
+    .email {
       color: var(--text);
+      font-size: clamp(1.125rem, 2.4vw, 1.5rem);
+      font-weight: 500;
       text-decoration: none;
       border-bottom: 1px solid rgba(var(--accent-rgb), 0.6);
+      overflow-wrap: anywhere;
       transition: color 0.15s ease;
     }
 
-    .info a:hover { color: var(--accent); }
+    .email:hover { color: var(--accent); }
 
-    .info a:focus-visible {
+    .email:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 3px;
       border-radius: 2px;
     }
 
-    @media (max-width: 900px) {
-      .info { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    @media (max-width: 760px) {
+      .section-grid { grid-template-columns: minmax(0, 1fr); }
+      .facts div { grid-template-columns: minmax(0, 1fr); }
     }
 
     /* Footer */
@@ -197,12 +236,8 @@
 <body>
   <header class="site-header">
     <div class="wrap brand">
-      <svg viewBox="8 10 48 40" aria-hidden="true" focusable="false">
-        <g fill="none" stroke="#f3b543" stroke-width="4" stroke-linecap="round">
-          <path d="M32 14v5M15.7 23.7l3.5 3.5M48.3 23.7l-3.5 3.5"/>
-          <path d="M10 46h44"/>
-        </g>
-        <path d="M18 41a14 14 0 0 1 28 0z" fill="#f3b543"/>
+      <svg viewBox="9 22 46 26" aria-hidden="true" focusable="false">
+        <path fill="#f3b543" d="M13.56 34L50.44 34A22 22 0 0 0 32 24L32 24A22 22 0 0 0 13.56 34ZM10.58 41L53.42 41A22 22 0 0 0 51.84 36.5L12.16 36.5A22 22 0 0 0 10.58 41ZM10 46L54 46A22 22 0 0 0 53.86 43.5L10.14 43.5A22 22 0 0 0 10 46Z"/>
       </svg>
       <span>Solascent Capital</span>
     </div>
@@ -212,26 +247,69 @@
     <section class="hero">
       <div class="wrap">
         <h1>A proprietary trading firm providing liquidity on regulated U.S. event-contract exchanges.</h1>
-        <p class="lede">We run automated, systematic strategies that quote both sides of event-contract markets, using only the firm’s own capital.</p>
       </div>
-      <div class="sun" aria-hidden="true"></div>
+      <div class="sun" aria-hidden="true">
+        <svg viewBox="0 0 200 100" preserveAspectRatio="none" focusable="false">
+          <defs>
+            <linearGradient id="sun-fill" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stop-color="#f3b543" stop-opacity="0.16"/>
+              <stop offset="0.55" stop-color="#f3b543" stop-opacity="0.05"/>
+              <stop offset="1" stop-color="#f3b543" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M16.19 45.45L183.81 45.45A100 100 0 0 0 100 0L100 0A100 100 0 0 0 16.19 45.45ZM2.62 77.27L197.38 77.27A100 100 0 0 0 190.2 56.82L9.8 56.82A100 100 0 0 0 2.62 77.27ZM0 100L200 100A100 100 0 0 0 199.35 88.64L0.65 88.64A100 100 0 0 0 0 100Z" fill="url(#sun-fill)" stroke="#f3b543" stroke-opacity="0.3" stroke-width="1" vector-effect="non-scaling-stroke"/>
+        </svg>
+      </div>
     </section>
 
-    <div class="wrap info">
-      <section>
-        <h2>What we do</h2>
-        <p>We post bids and offers on both sides of event-contract markets, so other participants can trade when they choose to. Our quoting is systematic and data-driven, updating as new information arrives.</p>
-      </section>
-      <section>
-        <h2>How we trade</h2>
-        <p>We trade only the firm’s own capital, for its own account. We don’t accept outside money or give investment advice, and we trade only on U.S. exchanges regulated by the CFTC.</p>
-      </section>
-      <section>
-        <h2>Contact</h2>
-        <p>For data, exchange, and other business inquiries.</p>
-        <p class="email"><a href="mailto:contact@solascentcapital.com">contact@solascentcapital.com</a></p>
-      </section>
-    </div>
+    <section class="section">
+      <div class="wrap section-grid">
+        <div>
+          <span class="index">01</span>
+          <h2>What we do</h2>
+        </div>
+        <div>
+          <p class="lead">We make markets in event contracts.</p>
+          <p>Our software posts a bid and an offer in each market we trade and updates them as prices move.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap section-grid">
+        <div>
+          <span class="index">02</span>
+          <h2>How we trade</h2>
+        </div>
+        <dl class="facts">
+          <div>
+            <dt>Capital</dt>
+            <dd>Firm capital only. We have no outside investors or client funds.</dd>
+          </div>
+          <div>
+            <dt>Advice</dt>
+            <dd>We don’t give investment advice or manage money for others.</dd>
+          </div>
+          <div>
+            <dt>Exchanges</dt>
+            <dd>U.S. exchanges regulated by the CFTC.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap section-grid">
+        <div>
+          <span class="index">03</span>
+          <h2>Contact</h2>
+        </div>
+        <div>
+          <p class="contact-label">Business inquiries</p>
+          <a class="email" href="mailto:contact@solascentcapital.com">contact@solascentcapital.com</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">

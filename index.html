@@ -69,15 +69,15 @@
       white-space: nowrap;
     }
 
-    .brand svg { width: 36px; height: 20px; flex: none; }
+    .brand svg { width: 27px; height: 33px; flex: none; }
 
-    /* Hero: sliced sun on the horizon line */
+    /* Hero: sun ring rising over the earth */
 
     .hero {
       position: relative;
       isolation: isolate;
       overflow: hidden;
-      padding-block: clamp(72px, 11vw, 128px) clamp(136px, 15vw, 184px);
+      padding-block: clamp(72px, 11vw, 128px) clamp(136px, 19vw, 200px);
     }
 
     .hero h1 {
@@ -94,21 +94,13 @@
       position: absolute;
       z-index: -1;
       bottom: 0;
-      left: 74%;
-      width: clamp(360px, 54vw, 720px);
+      left: 81%;
+      width: clamp(360px, 46vw, 680px);
       aspect-ratio: 2 / 1;
       transform: translateX(-50%);
     }
 
     .sun svg { display: block; width: 100%; height: 100%; overflow: visible; }
-
-    .sun::before {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      inset: -45% -30% 0;
-      background: radial-gradient(50% 60% at 50% 100%, rgba(var(--accent-rgb), 0.12), transparent 70%);
-    }
 
     .hero::after {
       content: "";
@@ -117,16 +109,12 @@
       right: 0;
       bottom: 0;
       height: 1px;
-      background: linear-gradient(90deg,
-        var(--line) 0%,
-        var(--line) 30%,
-        rgba(var(--accent-rgb), 0.6) 60%,
-        rgba(var(--accent-rgb), 0.6) 88%,
-        var(--line) 100%);
+      background: var(--line);
     }
 
     @media (max-width: 640px) {
-      .sun { left: 78%; }
+      .hero { padding-bottom: 168px; }
+      .sun { left: 66%; width: 300px; }
     }
 
     /* Sections */
@@ -236,8 +224,13 @@
 <body>
   <header class="site-header">
     <div class="wrap brand">
-      <svg viewBox="9 22 46 26" aria-hidden="true" focusable="false">
-        <path fill="#f3b543" d="M13.56 34L50.44 34A22 22 0 0 0 32 24L32 24A22 22 0 0 0 13.56 34ZM10.58 41L53.42 41A22 22 0 0 0 51.84 36.5L12.16 36.5A22 22 0 0 0 10.58 41ZM10 46L54 46A22 22 0 0 0 53.86 43.5L10.14 43.5A22 22 0 0 0 10 46Z"/>
+      <svg viewBox="11.5 9 41 47" aria-hidden="true" focusable="false">
+        <g fill="none" stroke-width="2.5">
+          <circle cx="32" cy="35.5" r="18" stroke="#8f7766"/>
+          <circle cx="23.5" cy="20" r="9" stroke="#f3b543"/>
+          <path d="M18.85 23.21A18 18 0 0 0 15.2 29.03" stroke="#0b0f17" stroke-width="4.3"/>
+          <path d="M18.85 23.21A18 18 0 0 0 15.2 29.03" stroke="#8f7766"/>
+        </g>
       </svg>
       <span>Solascent Capital</span>
     </div>
@@ -249,15 +242,26 @@
         <h1>A proprietary trading firm providing liquidity on regulated U.S. event-contract exchanges.</h1>
       </div>
       <div class="sun" aria-hidden="true">
-        <svg viewBox="0 0 200 100" preserveAspectRatio="none" focusable="false">
+        <svg viewBox="0 0 200 100" focusable="false">
           <defs>
-            <linearGradient id="sun-fill" x1="0" y1="1" x2="0" y2="0">
-              <stop offset="0" stop-color="#f3b543" stop-opacity="0.16"/>
-              <stop offset="0.55" stop-color="#f3b543" stop-opacity="0.05"/>
+            <radialGradient id="sun-glow" cx="62.38" cy="46.63" r="64" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#f3b543" stop-opacity="0.14"/>
               <stop offset="1" stop-color="#f3b543" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="earth-fill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#8f7766" stop-opacity="0.12"/>
+              <stop offset="0.3" stop-color="#8f7766" stop-opacity="0"/>
             </linearGradient>
+            <mask id="weave" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="100">
+              <rect width="200" height="100" fill="#fff"/>
+              <path d="M45.78 54.29A110 110 0 0 0 36.08 60.48" fill="none" stroke="#000" stroke-width="2.2"/>
+            </mask>
           </defs>
-          <path d="M16.19 45.45L183.81 45.45A100 100 0 0 0 100 0L100 0A100 100 0 0 0 16.19 45.45ZM2.62 77.27L197.38 77.27A100 100 0 0 0 190.2 56.82L9.8 56.82A100 100 0 0 0 2.62 77.27ZM0 100L200 100A100 100 0 0 0 199.35 88.64L0.65 88.64A100 100 0 0 0 0 100Z" fill="url(#sun-fill)" stroke="#f3b543" stroke-opacity="0.3" stroke-width="1" vector-effect="non-scaling-stroke"/>
+          <circle cx="62.38" cy="46.63" r="64" fill="url(#sun-glow)"/>
+          <g fill="none" vector-effect="non-scaling-stroke">
+            <circle cx="100" cy="150" r="110" fill="url(#earth-fill)" stroke="#8f7766" stroke-opacity="0.6" stroke-width="1" vector-effect="non-scaling-stroke"/>
+            <circle cx="62.38" cy="46.63" r="24" mask="url(#weave)" stroke="#f3b543" stroke-opacity="0.8" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+          </g>
         </svg>
       </div>
     </section>
